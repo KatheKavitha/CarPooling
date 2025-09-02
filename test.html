@@ -1,0 +1,71 @@
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;title&gt;Password Strength Checker&lt;/title&gt;
+&lt;style&gt;
+#frmCheckPassword{
+border-top: #F0F0F0 2px solid;
+background: #ADD8E6;
+padding: 10px;
+text-align:center;
+font-size:30px;
+}
+
+#password-strength-status {
+padding: 5px 10px;
+color: #FFFFFF;
+border-radius: 4px;
+margin-top: 5px;
+}
+.medium-password {
+background-color: #b7d60a;
+}
+
+.weak-password {
+background-color: #ce1d14;
+}
+.strong-password {
+background-color: #12CC1A;
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;div id=&quot;frmCheckPassword&quot;&gt;
+&lt;h1&gt;Password Strength&lt;/h1&gt;
+&lt;label for=&quot;password&quot;&gt;Password:&lt;/label&gt;
+&lt;input type=&quot;password&quot; id=&quot;password&quot;
+onkeyup=&quot;checkPasswordStrength();&quot; /&gt;
+&lt;div id=&quot;password-strength-status&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+function checkPasswordStrength() {
+var password = document.getElementById(&#39;password&#39;).value;
+var passwordStrengthStatus =
+document.getElementById(&#39;password-strength-status&#39;);
+
+var number = /([0-9])/;
+var alphabets = /([a-zA-Z])/;
+var specialCharacters = /([~,!,@,#,$,%,^,&amp;,*,-,_,+,=,?,&gt;,&lt;])/;
+
+if (password.length &lt; 6) {
+passwordStrengthStatus.className = &#39;weak-password&#39;;
+passwordStrengthStatus.innerHTML = &quot;Weak (should be at
+least 6 characters).&quot;;
+} else {
+if (password.match(number) &amp;&amp; password.match(alphabets)
+&amp;&amp; password.match(specialCharacters)) {
+passwordStrengthStatus.className = &#39;strong-password&#39;;
+passwordStrengthStatus.innerHTML = &quot;Strong&quot;;
+} else {
+passwordStrengthStatus.className = &#39;medium-password&#39;;
+passwordStrengthStatus.innerHTML = &quot;Medium (should
+include alphabets, numbers, and special characters).&quot;;
+}
+}
+}
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
